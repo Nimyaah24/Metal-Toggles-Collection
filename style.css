@@ -1,0 +1,645 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* BODY */
+
+body {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #151515 0%,
+            #050505 45%,
+            #000000 100%
+        );
+
+    color: white;
+
+    font-family:
+        Inter,
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px 20px;
+}
+
+
+/* MAIN */
+
+main {
+    width: 100%;
+    max-width: 900px;
+}
+
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 100%;
+
+    padding: 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #151515,
+            #0d0d0d
+        );
+
+    border: 1px solid #292929;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.65),
+        inset 0 1px rgba(255, 255, 255, 0.04);
+}
+
+
+/* GRID */
+
+.toggle-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 14px;
+}
+
+
+/* CARD */
+
+.card {
+    min-height: 135px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.035),
+            rgba(0,0,0,0.08)
+        );
+
+    border: 1px solid
+        rgba(255,255,255,0.035);
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.card:hover {
+    transform: translateY(-2px);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.055),
+            rgba(0,0,0,0.1)
+        );
+}
+
+
+/* TOGGLE BASE */
+
+.toggle {
+    position: relative;
+
+    width: 64px;
+    height: 36px;
+
+    padding: 0;
+
+    border-radius: 50px;
+
+    border: 2px solid #777;
+
+    background:
+        linear-gradient(
+            180deg,
+            #44484b,
+            #17191b
+        );
+
+    cursor: pointer;
+
+    outline: none;
+
+    box-shadow:
+        inset 0 2px 5px
+        rgba(255,255,255,0.12),
+
+        inset 0 -3px 6px
+        rgba(0,0,0,0.8),
+
+        0 2px 4px
+        rgba(0,0,0,0.5);
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* KNOB */
+
+.knob {
+    position: absolute;
+
+    top: 3px;
+    left: 3px;
+
+    width: 26px;
+    height: 26px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #bfc2c5 0%,
+            #777b7e 50%,
+            #3c3f41 100%
+        );
+
+    border:
+        1px solid
+        rgba(255,255,255,0.55);
+
+    box-shadow:
+        0 2px 5px
+        rgba(0,0,0,0.65),
+
+        inset 1px 1px 3px
+        rgba(255,255,255,0.55),
+
+        inset -2px -2px 3px
+        rgba(0,0,0,0.3);
+
+    transition:
+        left 0.28s
+        cubic-bezier(.4,0,.2,1),
+
+        background 0.25s ease;
+}
+
+
+/* ACTIVE KNOB POSITION */
+
+.toggle.active .knob {
+    left: 31px;
+}
+
+
+/* PRIMARY - BLUE */
+
+.toggle.primary.active {
+    background:
+        linear-gradient(
+            180deg,
+            #62a5ed,
+            #2868ad
+        );
+
+    border-color: #78b9fa;
+
+    box-shadow:
+        0 0 18px
+        rgba(60,150,255,0.42),
+
+        inset 0 2px 5px
+        rgba(255,255,255,0.25);
+}
+
+
+.toggle.primary.active .knob {
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #ffffff,
+            #8bc5ff 50%,
+            #4c8dc1 100%
+        );
+}
+
+
+/* SUCCESS - GREEN */
+
+.toggle.success.active {
+    background:
+        linear-gradient(
+            180deg,
+            #55c392,
+            #28785b
+        );
+
+    border-color: #78ddb5;
+
+    box-shadow:
+        0 0 18px
+        rgba(60,220,160,0.4),
+
+        inset 0 2px 5px
+        rgba(255,255,255,0.22);
+}
+
+
+.toggle.success.active .knob {
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #ffffff,
+            #83e7be 50%,
+            #3e9974 100%
+        );
+}
+
+
+/* ERROR - RED */
+
+.toggle.error.active {
+    background:
+        linear-gradient(
+            180deg,
+            #a84e56,
+            #5b272c
+        );
+
+    border-color: #e7a1a6;
+
+    box-shadow:
+        0 0 17px
+        rgba(240,70,80,0.3),
+
+        inset 0 2px 5px
+        rgba(255,255,255,0.18);
+}
+
+
+.toggle.error.active .knob {
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #ffffff,
+            #e7a5aa 50%,
+            #98494e 100%
+        );
+}
+
+
+/* GOLD */
+
+.toggle.gold.active {
+    background:
+        linear-gradient(
+            180deg,
+            #8c7d45,
+            #4f461f
+        );
+
+    border-color: #ded18b;
+
+    box-shadow:
+        0 0 18px
+        rgba(230,200,70,0.3),
+
+        inset 0 2px 5px
+        rgba(255,255,255,0.22);
+}
+
+
+.toggle.gold.active .knob {
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #fffde8,
+            #e8d68f 50%,
+            #a08c3f 100%
+        );
+}
+
+
+/* BRONZE */
+
+.toggle.bronze.active {
+    background:
+        linear-gradient(
+            180deg,
+            #bc914a,
+            #704c24
+        );
+
+    border-color: #e0b66c;
+
+    box-shadow:
+        0 0 18px
+        rgba(220,150,50,0.38),
+
+        inset 0 2px 5px
+        rgba(255,255,255,0.2);
+}
+
+
+.toggle.bronze.active .knob {
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #ffffff,
+            #f2cb82 50%,
+            #a16e2f 100%
+        );
+}
+
+
+/* PURPLE */
+
+.toggle.purple.active {
+    background:
+        linear-gradient(
+            180deg,
+            #a06ce6,
+            #56309b
+        );
+
+    border-color: #bd91f5;
+
+    box-shadow:
+        0 0 20px
+        rgba(150,80,255,0.45),
+
+        inset 0 2px 5px
+        rgba(255,255,255,0.2);
+}
+
+
+.toggle.purple.active .knob {
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #ffffff,
+            #c49cff 50%,
+            #754bb4 100%
+        );
+}
+
+
+/* PINK */
+
+.toggle.pink.active {
+    background:
+        linear-gradient(
+            180deg,
+            #e46c9d,
+            #96345c
+        );
+
+    border-color: #f2a2c0;
+
+    box-shadow:
+        0 0 20px
+        rgba(255,70,150,0.4),
+
+        inset 0 2px 5px
+        rgba(255,255,255,0.2);
+}
+
+
+.toggle.pink.active .knob {
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #ffffff,
+            #ff9fc8 50%,
+            #a33c69 100%
+        );
+}
+
+
+/*CYAN */
+
+.toggle.cyan.active {
+    background:
+        linear-gradient(
+            180deg,
+            #48cdd2,
+            #177e86
+        );
+
+    border-color: #7af0f3;
+
+    box-shadow:
+        0 0 20px
+        rgba(40,230,240,0.42),
+
+        inset 0 2px 5px
+        rgba(255,255,255,0.22);
+}
+
+
+.toggle.cyan.active .knob {
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #ffffff,
+            #91f5f7 50%,
+            #3b9298 100%
+        );
+}
+
+
+/* ORANGE */
+
+.toggle.orange.active {
+    background:
+        linear-gradient(
+            180deg,
+            #ed9d4a,
+            #984b18
+        );
+
+    border-color: #f7c079;
+
+    box-shadow:
+        0 0 20px
+        rgba(255,140,40,0.42),
+
+        inset 0 2px 5px
+        rgba(255,255,255,0.22);
+}
+
+
+.toggle.orange.active .knob {
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #ffffff,
+            #ffc681 50%,
+            #a65a1e 100%
+        );
+}
+
+
+/* SILVER */
+
+.toggle.silver.active {
+    background:
+        linear-gradient(
+            180deg,
+            #dce1e5,
+            #767d84
+        );
+
+    border-color: #f4f6f8;
+
+    box-shadow:
+        0 0 17px
+        rgba(220,230,240,0.32),
+
+        inset 0 2px 5px
+        rgba(255,255,255,0.5);
+}
+
+
+.toggle.silver.active .knob {
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #ffffff,
+            #e9edef 50%,
+            #8b9196 100%
+        );
+}
+
+
+/* VIOLET */
+
+.toggle.violet.active {
+    background:
+        linear-gradient(
+            180deg,
+              #ad17c7,
+            #78108a
+        );
+
+    border-color: #a18bff;
+
+    box-shadow:
+        0 0 21px
+        rgba(126, 3, 160, 0.5),
+
+        inset 0 2px 5px
+        rgba(255,255,255,0.22);
+}
+
+
+.toggle.violet.active .knob {
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #ffffff,
+             #bb2dce 50%,
+            #bb2dce 100%
+        );
+}
+
+
+/* TEXT */
+
+.card h3 {
+    color: #eeeeee;
+
+    font-size: 11px;
+
+    font-weight: 500;
+
+    line-height: 1;
+}
+
+
+.card p {
+    color: #777777;
+
+    font-size: 8px;
+
+    line-height: 1;
+}
+
+
+/* TITLE */
+
+h1 {
+    margin-top: 32px;
+
+    color: #eeeeee;
+
+    font-size: 27px;
+
+    font-weight: 500;
+
+    letter-spacing: -0.5px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    body {
+        padding: 25px 15px;
+    }
+
+    .container {
+        padding: 18px;
+    }
+
+    .toggle-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap: 10px;
+    }
+
+    .card {
+        min-height: 125px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+}
+
+
+@media (max-width: 400px) {
+
+    .toggle-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 14px;
+    }
+}
